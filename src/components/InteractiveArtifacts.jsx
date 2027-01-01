@@ -99,7 +99,7 @@ function DiagnosticShufflerCard() {
           </button>
         </div>
 
-        <div className="relative h-52 mb-5 select-none">
+        <div className="relative h-60 sm:h-52 mb-5 select-none">
           {cards.map((item, idx) => {
             const isFront = idx === 0;
             return (
@@ -207,7 +207,7 @@ function TelemetryTypewriterCard() {
           </span>
         </div>
 
-        <div className="bg-[#0A0B0F] text-white rounded-[1.5rem] p-5 mb-5 border border-black/20 h-52 flex flex-col justify-between">
+        <div className="bg-[#0A0B0F] text-white rounded-[1.5rem] p-5 mb-5 border border-black/20 min-h-[14.5rem] sm:h-52 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-[10px] font-mono text-white/45 pb-2.5 mb-2.5 border-b border-white/10">
               <span>PATRICK.DIGITAL // {activeMessage.code}</span>
@@ -330,7 +330,7 @@ function ProtocolSchedulerCard() {
           </span>
         </div>
 
-        <div className="relative bg-[#F8FAFC] border border-black/10 rounded-[1.5rem] p-5 mb-5 h-52 flex flex-col justify-between overflow-hidden">
+        <div className="relative bg-[#F8FAFC] border border-black/10 rounded-[1.5rem] p-5 mb-5 min-h-[14.5rem] sm:h-52 flex flex-col justify-between overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#0A0B0F]/55">
               {targetStep.label}

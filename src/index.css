@@ -59,3 +59,41 @@
 .animate-blink-cursor {
   animation: blink-cursor 0.95s step-end infinite;
 }
+
+/* Lisibilité renforcée des textes sur mobile (< 640px) sans impacter l'en-tête compact */
+@media (max-width: 639px) {
+  main .text-\[10px\],
+  footer .text-\[10px\],
+  [role='dialog'] .text-\[10px\] {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  main .text-\[11px\],
+  footer .text-\[11px\],
+  [role='dialog'] .text-\[11px\] {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  main .text-xs,
+  footer .text-xs,
+  [role='dialog'] .text-xs {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  main .text-sm,
+  footer .text-sm,
+  [role='dialog'] .text-sm {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  main .text-base,
+  footer .text-base,
+  [role='dialog'] .text-base {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+}

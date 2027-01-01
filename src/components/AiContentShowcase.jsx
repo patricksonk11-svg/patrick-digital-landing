@@ -3,7 +3,7 @@ import { Clapperboard, Maximize2, Mic, Music, Sparkles, UserCheck, X } from 'luc
 import videoIaImg from '../assets/tarif-video-ia.jpg';
 import motionDesignImg from '../assets/tarif-motion-design.jpg';
 import musiquePersoImg from '../assets/tarif-musique-perso.jpg';
-import { buildWhatsappUrl } from '../data/agencyContent';
+import { buildServiceWhatsappUrl } from '../data/agencyContent';
 import { WhatsAppIcon } from './SocialIcons';
 
 const AI_CONTENT_TYPES = [
@@ -16,6 +16,7 @@ const AI_CONTENT_TYPES = [
     image: videoIaImg,
     alt: 'Création de vidéo publicitaire et avatars avec l’IA Patrick Digital',
     icon: UserCheck,
+    offerSlug: 'video-ia',
     whatsappTopic: 'la création de vidéos publicitaires et d’avatars IA',
   },
   {
@@ -27,6 +28,7 @@ const AI_CONTENT_TYPES = [
     image: motionDesignImg,
     alt: 'Création de vidéos Motion Design Patrick Digital (Starter à Signature)',
     icon: Clapperboard,
+    offerSlug: 'motion-design',
     whatsappTopic: 'une vidéo publicitaire en style Motion Design',
   },
   {
@@ -38,6 +40,7 @@ const AI_CONTENT_TYPES = [
     image: videoIaImg,
     alt: 'Génération de voix off IA naturelle et spots publicitaires Patrick Digital',
     icon: Mic,
+    offerSlug: 'voix-off-ia',
     whatsappTopic: 'la création et génération de voix off pour un spot publicitaire',
   },
   {
@@ -49,6 +52,7 @@ const AI_CONTENT_TYPES = [
     image: musiquePersoImg,
     alt: 'Création de musique personnalisée pour événements Patrick Digital',
     icon: Music,
+    offerSlug: 'musique-personnalisee',
     whatsappTopic: 'la création d’une musique personnalisée pour un événement',
   },
 ];
@@ -138,8 +142,9 @@ export function AiContentShowcase({ onRequestService }) {
 
                 <div className="flex flex-wrap gap-2.5 pt-2">
                   <a
-                    href={buildWhatsappUrl(
-                      `Bonjour Patrick Digital, je suis intéressé(e) par ${item.whatsappTopic}.`
+                    href={buildServiceWhatsappUrl(
+                      `Bonjour Patrick Digital, je suis intéressé(e) par ${item.whatsappTopic}.`,
+                      item.offerSlug
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -204,8 +209,9 @@ export function AiContentShowcase({ onRequestService }) {
                 {zoomedItem.title}
               </span>
               <a
-                href={buildWhatsappUrl(
-                  `Bonjour Patrick Digital, je suis intéressé(e) par ${zoomedItem.whatsappTopic}.`
+                href={buildServiceWhatsappUrl(
+                  `Bonjour Patrick Digital, je suis intéressé(e) par ${zoomedItem.whatsappTopic}.`,
+                  zoomedItem.offerSlug
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

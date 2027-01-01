@@ -2,6 +2,7 @@
 
 export const AGENCY_CONFIG = {
   name: 'Patrick Digital',
+  siteUrl: 'https://www.patrickdigital.info',
   tagline: 'Communication, Marketing Digital & Création de Contenus IA',
   location: 'Yaoundé — Quartier Obam, juste après Nsam Escale, à 300m de la station AB Petroleum (Cameroun)',
   locationShort: 'Yaoundé — Quartier Obam (après Nsam Escale)',
@@ -24,6 +25,14 @@ export function buildWhatsappUrl(customMessage) {
     return `https://wa.me/${AGENCY_CONFIG.whatsappNumber}?text=${text}`;
   }
   return `https://wa.me/?text=${text}`;
+}
+
+export function buildServiceWhatsappUrl(message, offerSlug) {
+  if (!offerSlug) {
+    return buildWhatsappUrl(message);
+  }
+  const previewUrl = `${AGENCY_CONFIG.siteUrl}/offres/${offerSlug}.html`;
+  return buildWhatsappUrl(`${previewUrl}\n\n${message}`);
 }
 
 export const SERVICES = [

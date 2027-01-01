@@ -3,12 +3,13 @@ import { Maximize2, Users, X } from 'lucide-react';
 import packStarterImg from '../assets/cm-pack-starter.jpg';
 import packBusinessImg from '../assets/cm-pack-business.jpg';
 import packPremiumImg from '../assets/cm-pack-premium.jpg';
-import { buildWhatsappUrl } from '../data/agencyContent';
+import { buildServiceWhatsappUrl } from '../data/agencyContent';
 import { WhatsAppIcon } from './SocialIcons';
 
 const CM_PACKS = [
   {
     id: 'cm-starter',
+    offerSlug: 'cm-pack-starter',
     name: 'Pack Starter',
     price: '40.000F / mois',
     badge: 'Budget Pub inclus : 10.000F',
@@ -19,6 +20,7 @@ const CM_PACKS = [
   },
   {
     id: 'cm-business',
+    offerSlug: 'cm-pack-business',
     name: 'Pack Business',
     price: '70.000F / mois',
     badge: 'Budget Pub inclus : 20.000F',
@@ -30,6 +32,7 @@ const CM_PACKS = [
   },
   {
     id: 'cm-premium',
+    offerSlug: 'cm-pack-premium',
     name: 'Pack Premium',
     price: '130.000F / mois',
     badge: 'Budget Pub inclus : 40.000F',
@@ -131,8 +134,9 @@ export function CommunityManagementPacks({ onSelectPack }) {
 
               <div className="flex flex-wrap gap-2.5">
                 <a
-                  href={buildWhatsappUrl(
-                    `Bonjour Patrick Digital, je souhaite souscrire au ${pack.name} de Community Management (${pack.price}).`
+                  href={buildServiceWhatsappUrl(
+                    `Bonjour Patrick Digital, je souhaite souscrire au ${pack.name} de Community Management (${pack.price}).`,
+                    pack.offerSlug
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -191,8 +195,9 @@ export function CommunityManagementPacks({ onSelectPack }) {
                 Community Management — {zoomedPack.name} ({zoomedPack.price})
               </span>
               <a
-                href={buildWhatsappUrl(
-                  `Bonjour Patrick Digital, je souhaite souscrire au ${zoomedPack.name} de Community Management (${zoomedPack.price}).`
+                href={buildServiceWhatsappUrl(
+                  `Bonjour Patrick Digital, je souhaite souscrire au ${zoomedPack.name} de Community Management (${zoomedPack.price}).`,
+                  zoomedPack.offerSlug
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

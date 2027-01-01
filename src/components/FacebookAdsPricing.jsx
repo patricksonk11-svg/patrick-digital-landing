@@ -3,12 +3,13 @@ import { ArrowRight, Maximize2, SlidersHorizontal, X } from 'lucide-react';
 import flyer1Usd from '../assets/tarif-fb-1usd.jpg';
 import flyer2Usd from '../assets/tarif-fb-2usd.jpg';
 import flyer5Usd from '../assets/tarif-fb-5usd.jpg';
-import { buildWhatsappUrl } from '../data/agencyContent';
+import { buildServiceWhatsappUrl } from '../data/agencyContent';
 import { WhatsAppIcon } from './SocialIcons';
 
 const BASE_FLYERS = [
   {
     id: 'fb-1usd',
+    offerSlug: 'facebook-ads-1usd',
     budget: '1 $ / jour',
     badge: 'Tarif de base • Démarrage',
     audience: '1 000 – 2 000 pers. / jour',
@@ -18,6 +19,7 @@ const BASE_FLYERS = [
   },
   {
     id: 'fb-2usd',
+    offerSlug: 'facebook-ads-2usd',
     budget: '2 $ / jour',
     badge: 'Tarif de base • Croissance',
     audience: '2 000 – 4 000 pers. / jour',
@@ -28,6 +30,7 @@ const BASE_FLYERS = [
   },
   {
     id: 'fb-5usd',
+    offerSlug: 'facebook-ads-5usd',
     budget: '5 $ / jour',
     badge: 'Tarif de base • Accélération',
     audience: '5 000 – 10 000 pers. / jour',
@@ -132,8 +135,9 @@ export function FacebookAdsPricing({ onSelectBudget }) {
 
               <div className="flex flex-wrap gap-2.5">
                 <a
-                  href={buildWhatsappUrl(
-                    `Bonjour Patrick Digital, je souhaite commander une campagne Sponsoring Facebook au tarif de base ${flyer.budget}.`
+                  href={buildServiceWhatsappUrl(
+                    `Bonjour Patrick Digital, je souhaite commander une campagne Sponsoring Facebook au tarif de base ${flyer.budget}.`,
+                    flyer.offerSlug
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -197,8 +201,9 @@ export function FacebookAdsPricing({ onSelectBudget }) {
 
           <div className="flex flex-wrap gap-2.5">
             <a
-              href={buildWhatsappUrl(
-                `Bonjour Patrick Digital, je souhaite lancer une campagne Facebook Ads avec un budget personnalisé de ${selectedCustomBudget}.`
+              href={buildServiceWhatsappUrl(
+                `Bonjour Patrick Digital, je souhaite lancer une campagne Facebook Ads avec un budget personnalisé de ${selectedCustomBudget}.`,
+                'facebook-ads-sur-mesure'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -257,8 +262,9 @@ export function FacebookAdsPricing({ onSelectBudget }) {
                 Sponsoring Facebook — {zoomedFlyer.budget} ({zoomedFlyer.audience})
               </span>
               <a
-                href={buildWhatsappUrl(
-                  `Bonjour Patrick Digital, je souhaite commander la campagne Sponsoring Facebook au tarif ${zoomedFlyer.budget}.`
+                href={buildServiceWhatsappUrl(
+                  `Bonjour Patrick Digital, je souhaite commander la campagne Sponsoring Facebook au tarif ${zoomedFlyer.budget}.`,
+                  zoomedFlyer.offerSlug
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

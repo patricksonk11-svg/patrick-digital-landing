@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Maximize2, PenTool, X } from 'lucide-react';
 import visuelsFlyersImg from '../assets/tarif-visuels-flyers.jpg';
-import { buildWhatsappUrl } from '../data/agencyContent';
+import { buildServiceWhatsappUrl } from '../data/agencyContent';
 import { WhatsAppIcon } from './SocialIcons';
 
 const GRAPHIC_ITEMS = [
@@ -102,8 +102,9 @@ export function GraphicDesignPricing({ onRequestService }) {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <a
-              href={buildWhatsappUrl(
-                'Bonjour Patrick Digital, je souhaite commander un visuel publicitaire, flyer ou logo professionnel.'
+              href={buildServiceWhatsappUrl(
+                'Bonjour Patrick Digital, je souhaite commander un visuel publicitaire, flyer ou logo professionnel.',
+                'creation-graphique'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -165,8 +166,9 @@ export function GraphicDesignPricing({ onRequestService }) {
                 Création Graphique — Visuels &amp; Flyers Publicitaires
               </span>
               <a
-                href={buildWhatsappUrl(
-                  'Bonjour Patrick Digital, je souhaite commander un visuel ou flyer publicitaire.'
+                href={buildServiceWhatsappUrl(
+                  'Bonjour Patrick Digital, je souhaite commander un visuel ou flyer publicitaire.',
+                  'creation-graphique'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

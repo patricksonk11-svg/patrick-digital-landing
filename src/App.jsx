@@ -57,16 +57,20 @@ const SERVICE_ICONS = {
   TrendingUp,
 };
 
-function PatrickLogo({ light = true }) {
+function PatrickLogo({ light = true, compactMobile = false }) {
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span
+      className={`inline-flex items-center select-none min-w-0 ${
+        compactMobile ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5'
+      }`}
+    >
       <svg
         width="32"
         height="32"
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
+        className={`shrink-0 ${compactMobile ? 'w-7 h-7 sm:w-8 sm:h-8' : 'w-8 h-8'}`}
         aria-hidden="true"
       >
         <rect
@@ -80,20 +84,29 @@ function PatrickLogo({ light = true }) {
         <path d="M9.5 26L18 9.5L26.5 26H22.2L18 17.5L13.8 26H9.5Z" fill="#2563EB" />
         <circle cx="18" cy="24.5" r="2" fill={light ? '#FFFFFF' : '#0A0B0F'} />
       </svg>
-      <span className="flex flex-col leading-none">
+      <span className="flex flex-col leading-none min-w-0">
         <span
-          className={`font-display font-extrabold tracking-tight text-sm sm:text-base ${
-            light ? 'text-white' : 'text-[#0A0B0F]'
-          }`}
+          className={`font-display font-extrabold tracking-tight whitespace-nowrap ${
+            compactMobile ? 'text-[12.5px] sm:text-base' : 'text-sm sm:text-base'
+          } ${light ? 'text-white' : 'text-[#0A0B0F]'}`}
         >
           PATRICK <span className="text-[#2563EB]">DIGITAL</span>
         </span>
         <span
-          className={`font-mono text-[9px] tracking-[0.22em] uppercase mt-0.5 ${
-            light ? 'text-white/60' : 'text-[#0A0B0F]/55'
-          }`}
+          className={`font-mono uppercase mt-0.5 whitespace-nowrap ${
+            compactMobile
+              ? 'text-[7.5px] sm:text-[9px] tracking-[0.06em] sm:tracking-[0.22em]'
+              : 'text-[9px] tracking-[0.22em]'
+          } ${light ? 'text-white/60' : 'text-[#0A0B0F]/55'}`}
         >
-          Yaoundé • Quartier Obam
+          {compactMobile ? (
+            <>
+              <span className="sm:hidden">Yaoundé • Obam</span>
+              <span className="hidden sm:inline">Yaoundé • Quartier Obam</span>
+            </>
+          ) : (
+            'Yaoundé • Quartier Obam'
+          )}
         </span>
       </span>
     </span>
@@ -123,17 +136,17 @@ function Navbar({ isScrolled }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-6xl">
+    <header className="fixed top-3.5 sm:top-5 left-1/2 -translate-x-1/2 z-40 w-[95%] sm:w-[94%] max-w-6xl">
       <nav
         aria-label="Navigation principale"
-        className={`rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 transition-all duration-500 ${
+        className={`rounded-full px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4 max-w-full overflow-hidden transition-all duration-500 ${
           isScrolled
             ? 'bg-white/85 backdrop-blur-xl text-[#0A0B0F] border border-black/10 shadow-[0_14px_40px_-14px_rgba(10,11,15,0.2)]'
             : 'bg-[#0A0B0F]/55 backdrop-blur-md text-white border border-white/15'
         }`}
       >
-        <a href="#hero" className="nav-link-lift whitespace-nowrap">
-          <PatrickLogo light={!isScrolled} />
+        <a href="#hero" className="nav-link-lift min-w-0 shrink">
+          <PatrickLogo light={!isScrolled} compactMobile />
         </a>
 
         <div className="hidden lg:flex items-center gap-6">
@@ -152,19 +165,19 @@ function Navbar({ isScrolled }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={buildWhatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-magnetic relative overflow-hidden group rounded-full bg-[#25D366] text-white px-4 sm:px-5 py-2 text-xs sm:text-sm font-display font-semibold inline-flex items-center gap-2 shadow-sm"
+            className="btn-magnetic relative overflow-hidden group rounded-full bg-[#25D366] text-white px-2.5 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-sm font-display font-semibold inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shadow-sm"
           >
             <span
               aria-hidden="true"
               className="absolute inset-0 bg-[#128C7E] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-magnetic"
             />
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <WhatsAppIcon className="w-4 h-4" />
+            <span className="relative z-10 inline-flex items-center gap-1 sm:gap-1.5">
+              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>WhatsApp</span>
             </span>
           </a>
@@ -173,7 +186,7 @@ function Navbar({ isScrolled }) {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Ouvrir le menu"
-            className={`lg:hidden w-9 h-9 rounded-full flex items-center justify-center border transition-colors ${
+            className={`lg:hidden w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full flex items-center justify-center border transition-colors ${
               isScrolled
                 ? 'border-black/15 text-[#0A0B0F]'
                 : 'border-white/25 text-white'
@@ -604,7 +617,7 @@ export default function App() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 flex-nowrap pt-1">
+                    <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap pt-1">
                       <button
                         type="button"
                         onClick={() => navigateToContactWithService(service.title)}

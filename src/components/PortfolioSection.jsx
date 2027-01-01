@@ -189,26 +189,29 @@ const PREVIEW_MOSAIC_ITEMS = [
   AD_VISUALS_AND_LOGOS[12], // Logo Onna
 ];
 
+const VISUALS_CATEGORY = 'Affiches publicitaires & Identités visuelles';
+const AI_VIDEO_CATEGORY = "Projet de création de contenu vidéo avec l'IA";
+
 const PORTFOLIO_ITEMS = [
   {
     id: 'ad-visuals',
-    category: 'Visuels publicitaires',
-    title: 'Affiches Publicitaires, Social Ads & Logos',
+    category: VISUALS_CATEGORY,
+    title: 'Affiches Publicitaires & Identités Visuelles',
     description:
-      'Direction artistique haute conversion, affiches produits, flyers promotionnels et créations de logos conçus pour marquer les esprits.',
+      'Direction artistique haute conversion, affiches publicitaires, flyers promotionnels, logos sur mesure et chartes graphiques conçus pour marquer les esprits.',
     image: visuelSuperCaoLifestyle,
     serviceKey: 'Création graphique',
-    span: 'lg:col-span-7',
+    span: 'lg:col-span-12',
   },
   {
     id: 'ai-videos',
-    category: "Vidéos créées avec l'IA",
-    title: 'Avatars IA & Spots Publicitaires Studio',
+    category: AI_VIDEO_CATEGORY,
+    title: "Projet de création de contenu vidéo avec l'IA",
     description:
-      'Production vidéo assistée par IA : présentateurs virtuels, voix off multilingues et motion design promotionnel.',
+      'Production vidéo et écosystèmes de contenus propulsés par l’IA : avatars réalistes, spots publicitaires studio, motion design, voix off et formats Reels/TikTok.',
     image: aiStudioImg,
     serviceKey: "Création de contenus avec l'IA",
-    span: 'lg:col-span-5',
+    span: 'lg:col-span-6',
   },
   {
     id: 'ad-campaigns',
@@ -219,39 +222,15 @@ const PORTFOLIO_ITEMS = [
     image:
       'https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?auto=format&fit=crop&w=1400&q=85',
     serviceKey: 'Publicité digitale',
-    span: 'lg:col-span-4',
-  },
-  {
-    id: 'brand-identity',
-    category: 'Identités visuelles',
-    title: 'Branding, Logos & Chartes Graphiques',
-    description:
-      'Création d’univers de marque cohérents et mémorables pour entrepreneurs ambitieux et PME en structuration.',
-    image:
-      'https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?auto=format&fit=crop&w=1400&q=85',
-    serviceKey: 'Création graphique',
-    span: 'lg:col-span-4',
-  },
-  {
-    id: 'content-projects',
-    category: 'Projets de création de contenus',
-    title: 'Écosystèmes Éditoriaux & Social Media',
-    description:
-      'Calendriers mensuels, carrousels pédagogiques, scripts Reels/TikTok et animation continue des communautés.',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85',
-    serviceKey: 'Community Management',
-    span: 'lg:col-span-4',
+    span: 'lg:col-span-6',
   },
 ];
 
 const CATEGORIES = [
   'Tout',
-  'Visuels publicitaires',
-  "Vidéos créées avec l'IA",
+  VISUALS_CATEGORY,
+  AI_VIDEO_CATEGORY,
   'Campagnes publicitaires',
-  'Identités visuelles',
-  'Projets de création de contenus',
 ];
 
 const VISUAL_SUBFILTERS = [
@@ -285,7 +264,7 @@ export function PortfolioSection({ onSelectProject }) {
       : AD_VISUALS_AND_LOGOS.filter((item) => item.type === visualSubfilter);
 
   const lightboxList =
-    activeCategory === 'Visuels publicitaires' ? filteredVisuals : AD_VISUALS_AND_LOGOS;
+    activeCategory === VISUALS_CATEGORY ? filteredVisuals : AD_VISUALS_AND_LOGOS;
 
   const activeLightboxItem =
     lightboxIndex !== null && lightboxList[lightboxIndex] ? lightboxList[lightboxIndex] : null;
@@ -316,7 +295,7 @@ export function PortfolioSection({ onSelectProject }) {
   }, [lightboxIndex, lightboxList.length]);
 
   const openVisualsTab = () => {
-    setActiveCategory('Visuels publicitaires');
+    setActiveCategory(VISUALS_CATEGORY);
     setVisualSubfilter('all');
     if (sectionRef.current) {
       sectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -353,7 +332,7 @@ export function PortfolioSection({ onSelectProject }) {
 
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
-              const isVisualsTab = cat === 'Visuels publicitaires';
+              const isVisualsTab = cat === VISUALS_CATEGORY;
               return (
                 <button
                   key={cat}
@@ -386,7 +365,7 @@ export function PortfolioSection({ onSelectProject }) {
           </div>
         </div>
 
-        {activeCategory === 'Visuels publicitaires' ? (
+        {activeCategory === VISUALS_CATEGORY ? (
           <div>
             {/* Barre d'en-tête & sous-filtres de la galerie Visuels & Logos */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
@@ -518,13 +497,13 @@ export function PortfolioSection({ onSelectProject }) {
                 return (
                   <article
                     key={item.id}
-                    className={`portfolio-card group relative overflow-hidden rounded-[2rem] bg-[#13161F] border border-white/10 hover:border-[#2563EB]/60 transition-all duration-300 flex flex-col justify-between ${
-                      activeCategory === 'Tout' ? item.span : 'lg:col-span-6'
+                    className={`portfolio-card group relative overflow-hidden rounded-[2rem] bg-[#13161F] border border-white/10 hover:border-[#2563EB]/60 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 ${
+                      activeCategory === 'Tout' ? item.span : 'lg:col-span-12'
                     }`}
                   >
                     {/* Mosaïque interactive des vrais visuels publicitaires et logos */}
-                    <div className="relative h-64 sm:h-72 p-3 sm:p-4 bg-[#0E1118] border-b border-white/10 flex flex-col gap-2.5">
-                      <div className="flex items-center justify-between gap-2 shrink-0">
+                    <div className="lg:col-span-7 relative h-64 sm:h-72 lg:h-80 p-3 sm:p-4 bg-[#0E1118] border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col gap-2.5">
+                      <div className="flex items-center justify-between gap-2 shrink-0 flex-wrap">
                         <span className="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#0A0B0F]/90 border border-white/15 text-[#60A5FA]">
                           {item.category}
                         </span>
@@ -560,7 +539,7 @@ export function PortfolioSection({ onSelectProject }) {
                       </div>
                     </div>
 
-                    <div className="p-7 flex flex-col justify-between gap-5 flex-1">
+                    <div className="lg:col-span-5 p-7 flex flex-col justify-between gap-5">
                       <div>
                         <h3 className="font-display text-xl font-bold tracking-tight text-white mb-2">
                           {item.title}
@@ -754,7 +733,7 @@ export function PortfolioSection({ onSelectProject }) {
                   </span>
                 </button>
 
-                {activeCategory !== 'Visuels publicitaires' && (
+                {activeCategory !== VISUALS_CATEGORY && (
                   <button
                     type="button"
                     onClick={() => {
