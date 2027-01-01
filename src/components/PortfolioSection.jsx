@@ -4,11 +4,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
+  Film,
   Images,
+  Play,
   Sparkles,
   X,
 } from 'lucide-react';
-import aiStudioImg from '../assets/ai-studio-visual.jpg';
 
 // Visuels publicitaires & Logos clients — Patrick Digital
 import logoCaoChocolat from '../assets/portfolio/logo-cao-chocolat.jpg';
@@ -180,6 +181,141 @@ const AD_VISUALS_AND_LOGOS = [
   },
 ];
 
+const AI_VIDEO_PROJECTS = [
+  {
+    id: 'belma-spa-saison-seche',
+    title: 'Belma Spa — Soin Saison Sèche Mains & Pieds',
+    client: 'Belma Spa',
+    type: 'Pub & Avatar IA',
+    format: 'Spot IA • 9:16',
+    description:
+      'Spot publicitaire IA beauté et bien-être mettant en scène la routine soins mains & pieds de Belma Spa.',
+    src: '/videos/belma-spa-saison-seche.mp4',
+    poster: '/videos/posters/belma-spa-saison-seche.jpg',
+  },
+  {
+    id: 'nea-cosmetics-gluta-c',
+    title: 'NÉA COSMETICS — Crème Gluta-C Éclat & Nutrition',
+    client: 'NÉA COSMETICS',
+    type: 'Pub & Avatar IA',
+    format: 'Spot Produit IA • 9:16',
+    description:
+      'Vidéo publicitaire produit par IA valorisant les actifs Glutathion & Vitamine C avec mise en scène premium.',
+    src: '/videos/nea-cosmetics-gluta-c.mp4',
+    poster: '/videos/posters/nea-cosmetics-gluta-c.jpg',
+  },
+  {
+    id: 'miss-lyne-motion-design',
+    title: 'Miss Lyne — Motion Design Beauté & Cosmétiques',
+    client: 'Miss Lyne',
+    type: 'Motion Design',
+    format: 'Motion Design • 16:9',
+    description:
+      'Spot publicitaire en Motion Design vibrant : animations typographiques, storytelling produit et appel à l’action.',
+    src: '/videos/miss-lyne-motion-design.mp4',
+    poster: '/videos/posters/miss-lyne-motion-design.jpg',
+  },
+  {
+    id: 'ifriqi-sensibilisation',
+    title: 'Ifriqi — Spot Sensibilisation & Urgence Médicale',
+    client: 'Ifriqi',
+    type: 'Motion Design',
+    format: 'Motion Design • 16:9',
+    description:
+      'Vidéo explicative animée sur mesure scénarisée à Yaoundé : storytelling percutant et graphismes vectoriels.',
+    src: '/videos/ifriqi-sensibilisation.mp4',
+    poster: '/videos/posters/ifriqi-sensibilisation.jpg',
+  },
+  {
+    id: 'planet-orange-fraicheur',
+    title: 'Planet Orange — Spot Fraîcheur & Boisson',
+    client: 'Planet Orange',
+    type: 'Motion Design',
+    format: 'Motion Design • 16:9',
+    description:
+      'Spot commercial dynamique avec effets de bulles, animations produit et direction artistique haute énergie.',
+    src: '/videos/planet-orange-fraicheur.mp4',
+    poster: '/videos/posters/planet-orange-fraicheur.jpg',
+  },
+  {
+    id: 'avatar-ia-fetes',
+    title: 'Avatar IA — Spot de Fêtes de Fin d’Année',
+    client: 'Campagne Fêtes',
+    type: 'Pub & Avatar IA',
+    format: 'Avatar IA • 9:16',
+    description:
+      'Création d’avatar IA réaliste face caméra avec synchronisation labiale et mise en scène festive.',
+    src: '/videos/avatar-ia-fetes.mp4',
+    poster: '/videos/posters/avatar-ia-fetes.jpg',
+  },
+  {
+    id: 'cauxte-ceux-quon-noublie-jamais',
+    title: 'CAUXTE — Ceux qu’on n’oublie jamais',
+    client: 'CAUXTE',
+    type: 'Pub & Avatar IA',
+    format: 'Storytelling IA • 9:16',
+    description:
+      'Spot narratif émotionnel généré avec l’IA : mise en scène cinématographique et accroche mémorable pour les réseaux sociaux.',
+    src: '/videos/cauxte-ceux-quon-noublie-jamais.mp4',
+    poster: '/videos/posters/cauxte-ceux-quon-noublie-jamais.jpg',
+  },
+  {
+    id: 'dfg-immigration-recrutement',
+    title: 'DFG Immigration — Campagne Recrutement',
+    client: 'DFG Immigration',
+    type: 'Pub & Avatar IA',
+    format: 'Vidéo Pub IA • 9:16',
+    description:
+      'Vidéo promotionnelle verticale conçue pour capter l’attention sur Facebook/TikTok et générer des prospects qualifiés.',
+    src: '/videos/dfg-immigration-recrutement.mp4',
+    poster: '/videos/posters/dfg-immigration-recrutement.jpg',
+  },
+  {
+    id: 'golden-events-pub-facebook',
+    title: 'Golden Events — Spot Publicitaire Facebook',
+    client: 'Golden Events',
+    type: 'Pub & Avatar IA',
+    format: 'Social Ad • 4:5',
+    description:
+      'Spot publicitaire événementiel au format 4:5 optimisé pour le fil d’actualité Facebook et Instagram.',
+    src: '/videos/golden-events-pub-facebook.mp4',
+    poster: '/videos/posters/golden-events-pub-facebook.jpg',
+  },
+  {
+    id: 'modaddict-samedi-lessive',
+    title: 'Modaddict — Samedi Lessive',
+    client: 'Modaddict',
+    type: 'Pub & Avatar IA',
+    format: 'Reel / TikTok IA • 9:16',
+    description:
+      'Spot commercial viral au format vertical valorisant les produits d’entretien du linge avec humour et rythme.',
+    src: '/videos/modaddict-samedi-lessive.mp4',
+    poster: '/videos/posters/modaddict-samedi-lessive.jpg',
+  },
+  {
+    id: 'animation-3d-billet-10000',
+    title: 'Animation 3D IA — Le Billet de 10 000 FCFA',
+    client: 'Storytelling 3D IA',
+    type: 'Animation & Fiction IA',
+    format: 'Animation 3D IA • 9:16',
+    description:
+      'Création d’animation 3D par IA ancrée dans la culture camerounaise pour maximiser l’engagement et les partages.',
+    src: '/videos/animation-3d-billet-10000.mp4',
+    poster: '/videos/posters/animation-3d-billet-10000.jpg',
+  },
+  {
+    id: 'court-metrage-fiction-ia',
+    title: 'Fiction Cinématique IA — Court-Métrage Narratif',
+    client: 'Studio Fiction IA',
+    type: 'Animation & Fiction IA',
+    format: 'Cinéma IA • 9:16',
+    description:
+      'Réalisation cinématographique par IA : dialogues synchronisés, sous-titrage dynamique et continuité visuelle.',
+    src: '/videos/court-metrage-fiction-ia.mp4',
+    poster: '/videos/posters/court-metrage-fiction-ia.jpg',
+  },
+];
+
 const PREVIEW_MOSAIC_ITEMS = [
   AD_VISUALS_AND_LOGOS[0], // Super CAO Lifestyle
   AD_VISUALS_AND_LOGOS[1], // Lenor
@@ -187,6 +323,15 @@ const PREVIEW_MOSAIC_ITEMS = [
   AD_VISUALS_AND_LOGOS[7], // Logo La Reine du Kaba
   AD_VISUALS_AND_LOGOS[2], // Hydromur
   AD_VISUALS_AND_LOGOS[12], // Logo Onna
+];
+
+const PREVIEW_VIDEO_MOSAIC = [
+  AI_VIDEO_PROJECTS[0], // Belma Spa
+  AI_VIDEO_PROJECTS[2], // Miss Lyne
+  AI_VIDEO_PROJECTS[4], // Planet Orange
+  AI_VIDEO_PROJECTS[10], // Animation 3D Billet 10000
+  AI_VIDEO_PROJECTS[7], // DFG Immigration
+  AI_VIDEO_PROJECTS[8], // Golden Events
 ];
 
 const VISUALS_CATEGORY = 'Affiches publicitaires & Identités visuelles';
@@ -208,10 +353,9 @@ const PORTFOLIO_ITEMS = [
     category: AI_VIDEO_CATEGORY,
     title: "Projet de création de contenu vidéo avec l'IA",
     description:
-      'Production vidéo et écosystèmes de contenus propulsés par l’IA : avatars réalistes, spots publicitaires studio, motion design, voix off et formats Reels/TikTok.',
-    image: aiStudioImg,
+      'Découvrez 12 réalisations vidéo produites pour nos clients : spots publicitaires IA, avatars réalistes, motion design, animations 3D et formats Reels/TikTok.',
     serviceKey: "Création de contenus avec l'IA",
-    span: 'lg:col-span-6',
+    span: 'lg:col-span-7',
   },
   {
     id: 'ad-campaigns',
@@ -222,7 +366,7 @@ const PORTFOLIO_ITEMS = [
     image:
       'https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?auto=format&fit=crop&w=1400&q=85',
     serviceKey: 'Publicité digitale',
-    span: 'lg:col-span-6',
+    span: 'lg:col-span-5',
   },
 ];
 
@@ -247,11 +391,32 @@ const VISUAL_SUBFILTERS = [
   },
 ];
 
+const VIDEO_SUBFILTERS = [
+  { id: 'all', label: 'Toutes', count: AI_VIDEO_PROJECTS.length },
+  {
+    id: 'Pub & Avatar IA',
+    label: 'Pub & Avatars IA',
+    count: AI_VIDEO_PROJECTS.filter((v) => v.type === 'Pub & Avatar IA').length,
+  },
+  {
+    id: 'Motion Design',
+    label: 'Motion Design',
+    count: AI_VIDEO_PROJECTS.filter((v) => v.type === 'Motion Design').length,
+  },
+  {
+    id: 'Animation & Fiction IA',
+    label: 'Animation & Fiction IA',
+    count: AI_VIDEO_PROJECTS.filter((v) => v.type === 'Animation & Fiction IA').length,
+  },
+];
+
 export function PortfolioSection({ onSelectProject }) {
   const sectionRef = useRef(null);
   const [activeCategory, setActiveCategory] = useState('Tout');
   const [visualSubfilter, setVisualSubfilter] = useState('all');
+  const [videoSubfilter, setVideoSubfilter] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [videoLightboxIndex, setVideoLightboxIndex] = useState(null);
 
   const visibleItems =
     activeCategory === 'Tout'
@@ -263,24 +428,52 @@ export function PortfolioSection({ onSelectProject }) {
       ? AD_VISUALS_AND_LOGOS
       : AD_VISUALS_AND_LOGOS.filter((item) => item.type === visualSubfilter);
 
+  const filteredVideos =
+    videoSubfilter === 'all'
+      ? AI_VIDEO_PROJECTS
+      : AI_VIDEO_PROJECTS.filter((item) => item.type === videoSubfilter);
+
   const lightboxList =
     activeCategory === VISUALS_CATEGORY ? filteredVisuals : AD_VISUALS_AND_LOGOS;
+
+  const videoLightboxList =
+    activeCategory === AI_VIDEO_CATEGORY ? filteredVideos : AI_VIDEO_PROJECTS;
 
   const activeLightboxItem =
     lightboxIndex !== null && lightboxList[lightboxIndex] ? lightboxList[lightboxIndex] : null;
 
+  const activeVideoItem =
+    videoLightboxIndex !== null && videoLightboxList[videoLightboxIndex]
+      ? videoLightboxList[videoLightboxIndex]
+      : null;
+
   useEffect(() => {
-    if (lightboxIndex === null) return undefined;
+    if (lightboxIndex === null && videoLightboxIndex === null) return undefined;
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setLightboxIndex(null);
+        setVideoLightboxIndex(null);
       } else if (e.key === 'ArrowRight') {
-        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % lightboxList.length));
+        if (lightboxIndex !== null) {
+          setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % lightboxList.length));
+        } else if (videoLightboxIndex !== null) {
+          setVideoLightboxIndex((prev) =>
+            prev === null ? null : (prev + 1) % videoLightboxList.length
+          );
+        }
       } else if (e.key === 'ArrowLeft') {
-        setLightboxIndex((prev) =>
-          prev === null ? null : (prev - 1 + lightboxList.length) % lightboxList.length
-        );
+        if (lightboxIndex !== null) {
+          setLightboxIndex((prev) =>
+            prev === null ? null : (prev - 1 + lightboxList.length) % lightboxList.length
+          );
+        } else if (videoLightboxIndex !== null) {
+          setVideoLightboxIndex((prev) =>
+            prev === null
+              ? null
+              : (prev - 1 + videoLightboxList.length) % videoLightboxList.length
+          );
+        }
       }
     };
 
@@ -292,7 +485,7 @@ export function PortfolioSection({ onSelectProject }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [lightboxIndex, lightboxList.length]);
+  }, [lightboxIndex, lightboxList.length, videoLightboxIndex, videoLightboxList.length]);
 
   const openVisualsTab = () => {
     setActiveCategory(VISUALS_CATEGORY);
@@ -302,10 +495,25 @@ export function PortfolioSection({ onSelectProject }) {
     }
   };
 
+  const openVideosTab = () => {
+    setActiveCategory(AI_VIDEO_CATEGORY);
+    setVideoSubfilter('all');
+    if (sectionRef.current) {
+      sectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const openLightboxById = (id) => {
     const idx = lightboxList.findIndex((item) => item.id === id);
     if (idx !== -1) {
       setLightboxIndex(idx);
+    }
+  };
+
+  const openVideoLightboxById = (id) => {
+    const idx = videoLightboxList.findIndex((item) => item.id === id);
+    if (idx !== -1) {
+      setVideoLightboxIndex(idx);
     }
   };
 
@@ -333,6 +541,12 @@ export function PortfolioSection({ onSelectProject }) {
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
               const isVisualsTab = cat === VISUALS_CATEGORY;
+              const isVideosTab = cat === AI_VIDEO_CATEGORY;
+              const count = isVisualsTab
+                ? AD_VISUALS_AND_LOGOS.length
+                : isVideosTab
+                  ? AI_VIDEO_PROJECTS.length
+                  : null;
               return (
                 <button
                   key={cat}
@@ -340,6 +554,7 @@ export function PortfolioSection({ onSelectProject }) {
                   onClick={() => {
                     setActiveCategory(cat);
                     setLightboxIndex(null);
+                    setVideoLightboxIndex(null);
                   }}
                   className={`px-3.5 py-2 rounded-full font-mono text-[11px] transition-all border inline-flex items-center gap-1.5 ${
                     activeCategory === cat
@@ -348,7 +563,7 @@ export function PortfolioSection({ onSelectProject }) {
                   }`}
                 >
                   <span>{cat}</span>
-                  {isVisualsTab && (
+                  {count !== null && (
                     <span
                       className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none ${
                         activeCategory === cat
@@ -356,7 +571,7 @@ export function PortfolioSection({ onSelectProject }) {
                           : 'bg-[#2563EB]/25 text-[#93C5FD]'
                       }`}
                     >
-                      {AD_VISUALS_AND_LOGOS.length}
+                      {count}
                     </span>
                   )}
                 </button>
@@ -488,12 +703,131 @@ export function PortfolioSection({ onSelectProject }) {
               </button>
             </div>
           </div>
+        ) : activeCategory === AI_VIDEO_CATEGORY ? (
+          <div>
+            {/* Barre d'en-tête & sous-filtres de la galerie Vidéos IA */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#60A5FA] mb-1">
+                  STUDIO VIDÉO IA &amp; MOTION DESIGN // {filteredVideos.length} VIDÉOS AFFICHÉES
+                </p>
+                <p className="text-sm text-white/70">
+                  Lancez une vidéo directement ou cliquez sur l&apos;icône plein écran pour l&apos;ouvrir dans le lecteur cinéma.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {VIDEO_SUBFILTERS.map((sub) => (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => {
+                      setVideoSubfilter(sub.id);
+                      setVideoLightboxIndex(null);
+                    }}
+                    className={`px-3 py-1.5 rounded-full font-mono text-[11px] transition-all border ${
+                      videoSubfilter === sub.id
+                        ? 'bg-white text-[#0A0B0F] border-white font-semibold'
+                        : 'bg-white/5 text-white/75 border-white/15 hover:border-white/35 hover:text-white'
+                    }`}
+                  >
+                    {sub.label} ({sub.count})
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Grille des 12 vidéos IA */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredVideos.map((video, idx) => (
+                <article
+                  key={video.id}
+                  className="group flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[#13161F] border border-white/10 hover:border-[#2563EB]/70 transition-all duration-300 shadow-[0_20px_50px_-28px_rgba(0,0,0,0.9)]"
+                >
+                  <div className="relative bg-[#07090E] aspect-[4/3] flex items-center justify-center overflow-hidden">
+                    <video
+                      src={video.src}
+                      poster={video.poster}
+                      controls
+                      playsInline
+                      preload="none"
+                      className="h-full w-full object-contain bg-black"
+                    />
+                    <span className="pointer-events-none absolute top-3 left-3 font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#0A0B0F]/85 backdrop-blur-md border border-white/15 text-[#93C5FD]">
+                      {video.format}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setVideoLightboxIndex(idx)}
+                      aria-label={`Ouvrir ${video.title} en grand`}
+                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0A0B0F]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors"
+                    >
+                      <Expand className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="p-5 flex flex-col justify-between gap-3 flex-1">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#60A5FA]">
+                          {video.type}
+                        </span>
+                        <span className="font-mono text-[10px] text-white/45">{video.client}</span>
+                      </div>
+                      <h3 className="font-display text-base font-bold tracking-tight text-white mb-1.5">
+                        {video.title}
+                      </h3>
+                      <p className="text-xs text-white/65 leading-relaxed">{video.description}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setVideoLightboxIndex(idx)}
+                      className="nav-link-lift self-start inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#60A5FA] hover:text-white pt-1"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Regarder en grand</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Bandeau CTA en bas de galerie Vidéos */}
+            <div className="mt-10 rounded-[2rem] bg-[#13161F] border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#60A5FA] mb-1">
+                  BESOIN D&apos;UNE VIDÉO PUBLICITAIRE IA OU MOTION DESIGN ?
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                  Transformez vos produits et services en vidéos qui vendent.
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectProject(
+                    "Création de contenus avec l'IA",
+                    'Bonjour Patrick Digital, j’ai consulté vos vidéos réalisées avec l’IA et je souhaite commander une vidéo publicitaire pour mon activité.'
+                  )
+                }
+                className="btn-magnetic shrink-0 relative overflow-hidden group rounded-full bg-[#2563EB] text-white px-6 py-3.5 font-display text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-magnetic"
+                />
+                <span className="relative z-10 inline-flex items-center gap-2 group-hover:text-[#0A0B0F] transition-colors">
+                  <span>Commander une vidéo similaire</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {visibleItems.map((item) => {
-              const isAdVisualsCard = item.id === 'ad-visuals';
-
-              if (isAdVisualsCard) {
+              if (item.id === 'ad-visuals') {
                 return (
                   <article
                     key={item.id}
@@ -560,6 +894,89 @@ export function PortfolioSection({ onSelectProject }) {
                           <span className="relative z-10 inline-flex items-center gap-2 group-hover/btn:text-[#0A0B0F] transition-colors">
                             <Images className="w-3.5 h-3.5" />
                             <span>Voir les {AD_VISUALS_AND_LOGOS.length} visuels &amp; logos</span>
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(item.serviceKey)}
+                          className="nav-link-lift inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#60A5FA] hover:text-white"
+                        >
+                          <span>Lancer un projet similaire</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              }
+
+              if (item.id === 'ai-videos') {
+                return (
+                  <article
+                    key={item.id}
+                    className={`portfolio-card group relative overflow-hidden rounded-[2rem] bg-[#13161F] border border-white/10 hover:border-[#2563EB]/60 transition-all duration-300 flex flex-col justify-between ${
+                      activeCategory === 'Tout' ? item.span : 'lg:col-span-12'
+                    }`}
+                  >
+                    {/* Mosaïque interactive des vidéos clients réalisées avec l'IA */}
+                    <div className="relative h-64 sm:h-72 p-3 sm:p-4 bg-[#0E1118] border-b border-white/10 flex flex-col gap-2.5">
+                      <div className="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+                        <span className="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#0A0B0F]/90 border border-white/15 text-[#60A5FA]">
+                          {item.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#93C5FD]">
+                          <Film className="w-3 h-3" />
+                          <span>{AI_VIDEO_PROJECTS.length} vidéos clients</span>
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-3 grid-rows-2 gap-2 flex-1 min-h-0">
+                        {PREVIEW_VIDEO_MOSAIC.map((vid) => (
+                          <button
+                            key={vid.id}
+                            type="button"
+                            onClick={() => openVideoLightboxById(vid.id)}
+                            aria-label={`Lire la vidéo : ${vid.title}`}
+                            className="relative h-full w-full overflow-hidden rounded-xl bg-[#0A0B0F] border border-white/10 hover:border-[#60A5FA]/70 transition-all group/thumb focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                          >
+                            <img
+                              src={vid.poster}
+                              alt={vid.title}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-[#0A0B0F]/40 group-hover/thumb:bg-[#0A0B0F]/25 transition-colors flex items-center justify-center">
+                              <span className="w-9 h-9 rounded-full bg-[#2563EB]/90 text-white flex items-center justify-center shadow-lg group-hover/thumb:scale-110 transition-transform">
+                                <Play className="w-4 h-4 fill-current ml-0.5" />
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-7 flex flex-col justify-between gap-5 flex-1">
+                      <div>
+                        <h3 className="font-display text-xl font-bold tracking-tight text-white mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-white/70 leading-relaxed">{item.description}</p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={openVideosTab}
+                          className="btn-magnetic relative overflow-hidden group/btn rounded-full bg-[#2563EB] text-white px-5 py-2.5 font-display text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-white translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500 ease-magnetic"
+                          />
+                          <span className="relative z-10 inline-flex items-center gap-2 group-hover/btn:text-[#0A0B0F] transition-colors">
+                            <Film className="w-3.5 h-3.5" />
+                            <span>Voir les {AI_VIDEO_PROJECTS.length} vidéos IA</span>
                           </span>
                         </button>
 
@@ -648,7 +1065,6 @@ export function PortfolioSection({ onSelectProject }) {
               <X className="w-4 h-4" />
             </button>
 
-            {/* Zone image */}
             <div className="lg:col-span-8 relative bg-[#08090D] flex items-center justify-center p-4 sm:p-6 min-h-[300px] max-h-[60vh] lg:max-h-[88vh]">
               <img
                 src={activeLightboxItem.image}
@@ -679,7 +1095,6 @@ export function PortfolioSection({ onSelectProject }) {
               </button>
             </div>
 
-            {/* Panneau détails */}
             <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-white/10 overflow-y-auto">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4 pr-12">
@@ -743,6 +1158,129 @@ export function PortfolioSection({ onSelectProject }) {
                     className="w-full py-2.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-white/75 hover:text-white hover:border-white/40 transition-colors"
                   >
                     Voir toute la galerie ({AD_VISUALS_AND_LOGOS.length})
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox Lecteur Vidéo Cinéma */}
+      {activeVideoItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0A0B0F]/92 backdrop-blur-lg"
+          onClick={() => setVideoLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideoItem.title}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl rounded-[2rem] bg-[#13161F] border border-white/15 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 max-h-[92vh]"
+          >
+            <button
+              type="button"
+              onClick={() => setVideoLightboxIndex(null)}
+              aria-label="Fermer le lecteur vidéo"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#0A0B0F]/85 border border-white/20 text-white flex items-center justify-center hover:bg-white hover:text-[#0A0B0F] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="lg:col-span-8 relative bg-[#08090D] flex items-center justify-center p-4 sm:p-6 min-h-[300px] max-h-[60vh] lg:max-h-[88vh]">
+              <video
+                key={activeVideoItem.id}
+                src={activeVideoItem.src}
+                poster={activeVideoItem.poster}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[54vh] lg:max-h-[80vh] w-auto max-w-full rounded-xl shadow-lg bg-black"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setVideoLightboxIndex(
+                    (prev) => (prev - 1 + videoLightboxList.length) % videoLightboxList.length
+                  )
+                }
+                aria-label="Vidéo précédente"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0A0B0F]/80 border border-white/20 text-white flex items-center justify-center hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setVideoLightboxIndex((prev) => (prev + 1) % videoLightboxList.length)
+                }
+                aria-label="Vidéo suivante"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0A0B0F]/80 border border-white/20 text-white flex items-center justify-center hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-white/10 overflow-y-auto">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4 pr-12">
+                  <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#2563EB]/20 text-[#93C5FD] border border-[#2563EB]/40">
+                    {activeVideoItem.type}
+                  </span>
+                  <span className="font-mono text-xs text-white/50">
+                    {videoLightboxIndex + 1} / {videoLightboxList.length}
+                  </span>
+                </div>
+
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#60A5FA] mb-1.5">
+                  {activeVideoItem.format} • {activeVideoItem.client}
+                </p>
+
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-white leading-tight mb-3">
+                  {activeVideoItem.title}
+                </h3>
+
+                <p className="text-sm text-white/75 leading-relaxed">
+                  {activeVideoItem.description}
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-4 border-t border-white/10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const selectedTitle = activeVideoItem.title;
+                    setVideoLightboxIndex(null);
+                    onSelectProject(
+                      "Création de contenus avec l'IA",
+                      `Bonjour Patrick Digital, je souhaite commander une vidéo IA similaire à votre réalisation « ${selectedTitle} ».`
+                    );
+                  }}
+                  className="btn-magnetic w-full relative overflow-hidden group rounded-full bg-[#2563EB] text-white px-5 py-3.5 font-display text-sm font-semibold inline-flex items-center justify-center gap-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-magnetic"
+                  />
+                  <span className="relative z-10 inline-flex items-center gap-2 group-hover:text-[#0A0B0F] transition-colors">
+                    <span>Commander une vidéo similaire</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </button>
+
+                {activeCategory !== AI_VIDEO_CATEGORY && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoLightboxIndex(null);
+                      openVideosTab();
+                    }}
+                    className="w-full py-2.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-white/75 hover:text-white hover:border-white/40 transition-colors"
+                  >
+                    Voir les {AI_VIDEO_PROJECTS.length} vidéos IA
                   </button>
                 )}
               </div>

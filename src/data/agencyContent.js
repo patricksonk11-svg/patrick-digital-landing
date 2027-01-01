@@ -10,7 +10,9 @@ export const AGENCY_CONFIG = {
   whatsappDisplay: '+237 681 262 351',
   defaultWhatsappMessage:
     'Bonjour Patrick Digital, je souhaite discuter de mon projet digital et obtenir des informations sur vos services.',
-  email: 'contact@patrickdigital.cm',
+  email: 'contact@patrickdigital.info',
+  secondaryPhoneDisplay: '+237 697 382 459',
+  chariowStoreUrl: 'https://patrickdigital.mychariow.com/',
   socials: [
     { id: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/' },
     { id: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/' },
@@ -129,38 +131,88 @@ export const AGENCY_ADVANTAGES = [
   },
 ];
 
-export const TRAINING_PROGRAMS = [
-  {
-    id: 'ai-mastery',
-    status: 'DISPONIBLE',
-    code: 'FORMATION 01',
-    title: 'Formation en Intelligence Artificielle',
-    schedule: 'Sessions continues • Yaoundé (Quartier Obam) & en ligne',
-    format: 'Pratique intensive sur cas réels',
-    description:
-      'Maîtrisez l’intelligence artificielle au quotidien à travers le Prompt Engineering avancé, la création de contenus IA (visuels, vidéos, voix off) et l’utilisation concrète d’agents IA pour automatiser vos tâches.',
-    highlights: [
-      'Maîtrise du Prompt Engineering professionnel',
-      'Création de contenus IA (images, vidéos, voix off)',
-      'Déploiement et utilisation d’agents IA métiers',
-    ],
-  },
-  {
-    id: 'cm-ai-2027',
-    status: 'À VENIR • FIN JANVIER',
-    code: 'FORMATION 02',
-    title: 'Community Management associé à l’Intelligence Artificielle',
-    schedule: 'Du 25 janvier au 20 mars 2027 (2 mois)',
-    format: '80 % Pratique • 20 % Théorie',
-    description:
-      'Nouvelle formation intensive de 2 mois dédiée à la gestion professionnelle des réseaux sociaux propulsée par l’IA : stratégie éditoriale, production de visuels et vidéos IA, publicité Facebook Ads et automatisation.',
-    highlights: [
-      'Durée : 2 mois (25 janvier – 20 mars 2027)',
-      'Pédagogie purement pratique : 80 % pratique / 20 % théorique',
-      'Gestion de pages, contenus IA & campagnes Ads rentables',
-    ],
-  },
-];
+export const ONLINE_TRAINING_SHOP = {
+  badge: 'FORMATIONS EN LIGNE • DISPONIBLES',
+  format: 'Accès immédiat 24h/24',
+  title: 'Nos formations en ligne sont disponibles sur notre boutique',
+  description:
+    'Formez-vous à votre rythme depuis n’importe où grâce à nos programmes vidéo et guides pratiques en Intelligence Artificielle et Marketing Digital, accessibles directement sur notre boutique Chariow.',
+  ctaLabel: 'Accéder à notre boutique Chariow',
+};
+
+export const UPCOMING_ONSITE_TRAINING = {
+  sectionTag: 'NOS FORMATIONS EN PRÉSENTIEL',
+  status: 'FORMATION À VENIR',
+  format: '80 % Pratique • 20 % Théorie',
+  title: 'Formation en Community Management associée à l’Intelligence Artificielle',
+  dates: 'Du lundi 8 février au samedi 3 avril 2027 (2 mois — 8 semaines)',
+  shortSchedule: 'Du 8 février au 3 avril 2027 • 8 semaines (2 mois)',
+  waves: 'Vague jour : 9h – 12h  |  Vague soir : 16h30 – 19h30',
+  capacity: '10 places par vague',
+  rhythm: '3 séances / semaine (lundi, mercredi, vendredi) — 24 séances de 3 h (72 h) + soutenance',
+  location: 'Locaux de Patrick Digital — Obam, juste après Nsam Escale, à 300 m de la station AB Petroleum, Yaoundé',
+  trainer: 'Patrick Sonkoue — Fondateur de Patrick Digital, 6 ans d’expérience terrain',
+  prerequisites: 'Ordinateur portable ou smartphone récent + connexion Internet. Aucun diplôme ni expérience préalable requis.',
+  totalPrice: '80 000 FCFA',
+  priceNote: 'Inscription comprise — Payable en tranches',
+  paymentMethods: 'Orange Money, MTN Mobile Money ou sur place dans nos locaux à Obam (Yaoundé)',
+  pdfUrl: '/documents/programme-formation-cm-ia-2027.pdf',
+  summary:
+    'Le métier a changé : maîtrisez la nouvelle méthode ! En 8 semaines intensives et ultra-pratiques (80 % pratique / 20 % théorie), devenez capable de piloter des marques de A à Z grâce à l’IA — stratégie éditoriale, création de visuels et vidéos IA percutants, publicité Facebook Ads rentable et automatisation. Repartez avec votre attestation, un vrai portfolio et la chance de décrocher un stage pré-emploi à l’agence.',
+  paymentSchedule: [
+    { step: 'Inscription', amount: '10 000 FCFA', due: 'Avant le 8 février 2027' },
+    { step: '1re tranche', amount: '30 000 FCFA', due: '2e semaine (à partir du 15 février)' },
+    { step: '2e tranche', amount: '20 000 FCFA', due: 'Après la 3e semaine (à partir du 1er mars)' },
+    { step: '3e tranche', amount: '20 000 FCFA', due: 'Après la 4e semaine (à partir du 8 mars)' },
+  ],
+  modules: [
+    {
+      week: 'Semaine 1',
+      title: 'Module 1 — Fondamentaux du Community Management',
+      details: 'Rôle du CM, algorithmes Facebook / Instagram / TikTok / LinkedIn, création & optimisation pro de pages et mise en place de votre boîte à outils IA.',
+    },
+    {
+      week: 'Semaine 2',
+      title: 'Module 2 — Stratégie éditoriale & contenu avec l’IA',
+      details: 'Cibles et persona, piliers de contenu, prompting avancé (ChatGPT & Claude), copywriting social media et calendrier éditorial mensuel complet.',
+    },
+    {
+      week: 'Semaine 3',
+      title: 'Module 3 — Création visuelle pour les réseaux sociaux',
+      details: 'Bases du design (hiérarchie, couleurs, typo), prise en main de Canva, génération d’images par IA et création de visuels & carrousels professionnels.',
+    },
+    {
+      week: 'Semaine 4',
+      title: 'Module 4 — Vidéo courte, Reels, TikTok & vidéo IA',
+      details: 'Structure d’une vidéo qui capte l’attention en 3 secondes, scripts IA, montage dynamique sur CapCut, voix off et avatars IA.',
+    },
+    {
+      week: 'Semaine 5',
+      title: 'Module 5 — Animation de communauté & modération',
+      details: 'Techniques d’engagement, gestion de crise, scénarios de messages et mise en place d’automatisations simples (WhatsApp Business & réponses automatiques).',
+    },
+    {
+      week: 'Semaine 6',
+      title: 'Module 6 — Publicité sur les réseaux sociaux (Meta Ads)',
+      details: 'Configuration Business Manager & Ads Manager, ciblage d’audiences locales, budgets adaptés au Cameroun, création de campagnes et lecture des KPIs.',
+    },
+    {
+      week: 'Semaine 7',
+      title: 'Module 7 — Analyse, reporting & présentation client',
+      details: 'Lecture des statistiques clés, conception d’un rapport mensuel professionnel avec l’IA, tarification de vos prestations et prospection de premiers clients.',
+    },
+    {
+      week: 'Semaine 8',
+      title: 'Module 8 — Projet final, rapport & soutenance',
+      details: 'Finalisation de vos 8 livrables hebdomadaires, rédaction du rapport final et soutenance orale devant jury le samedi 3 avril 2027.',
+    },
+  ],
+  outcomes: [
+    'Projet pratique fil rouge : 8 livrables concrets + rapport + soutenance devant jury (validation à partir de 60/100)',
+    'Attestation de fin de formation officielle signée par Patrick Digital',
+    'Stage pré-emploi d’un mois chez Patrick Digital pour les 2 meilleurs apprenants (indemnité de transport versée, possibilité d’embauche avec contrat)',
+  ],
+};
 
 // Emplacements modifiables pour les avis clients (sans inventer de faux témoignages)
 export const TESTIMONIAL_SLOTS = [

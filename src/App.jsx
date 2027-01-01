@@ -7,11 +7,15 @@ import {
   Award,
   Calendar,
   CheckCircle2,
+  Clock,
+  CreditCard,
+  Download,
   GraduationCap,
   MapPin,
   Megaphone,
   Menu,
   PenTool,
+  ShoppingBag,
   Sparkles,
   Star,
   TrendingUp,
@@ -20,7 +24,7 @@ import {
 } from 'lucide-react';
 import heroPhoto from './assets/patrick-digital-hero.jpg';
 import aboutPhoto from './assets/patrick-about.jpg';
-import aiStudioImg from './assets/ai-studio-visual.jpg';
+import formationCmIaImg from './assets/formation-cm-ia-2027.jpg';
 import { InteractiveArtifactsGrid } from './components/InteractiveArtifacts';
 import { AiContentShowcase } from './components/AiContentShowcase';
 import { GraphicDesignPricing } from './components/GraphicDesignPricing';
@@ -32,9 +36,10 @@ import { SocialIconLinks, WhatsAppIcon } from './components/SocialIcons';
 import {
   AGENCY_ADVANTAGES,
   AGENCY_CONFIG,
+  ONLINE_TRAINING_SHOP,
   SERVICES,
   TESTIMONIAL_SLOTS,
-  TRAINING_PROGRAMS,
+  UPCOMING_ONSITE_TRAINING,
   buildWhatsappUrl,
 } from './data/agencyContent';
 
@@ -218,9 +223,11 @@ function Navbar({ isScrolled }) {
 function TrainingModal({ isOpen, onClose, onEnroll }) {
   if (!isOpen) return null;
 
+  const t = UPCOMING_ONSITE_TRAINING;
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0A0B0F]/80 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0A0B0F]/80 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -228,56 +235,149 @@ function TrainingModal({ isOpen, onClose, onEnroll }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl rounded-[2rem] bg-white text-[#0A0B0F] border border-black/10 shadow-2xl p-7 sm:p-10 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-3xl rounded-[2rem] bg-white text-[#0A0B0F] border border-black/10 shadow-2xl p-6 sm:p-9 max-h-[92vh] overflow-y-auto"
       >
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fermer le programme de formation"
-          className="nav-link-lift absolute top-6 right-6 w-10 h-10 rounded-full bg-black/5 text-[#0A0B0F] flex items-center justify-center hover:bg-[#0A0B0F] hover:text-white transition-colors"
+          aria-label="Fermer les détails et modalités"
+          className="nav-link-lift absolute top-5 right-5 w-10 h-10 rounded-full bg-black/5 text-[#0A0B0F] flex items-center justify-center hover:bg-[#0A0B0F] hover:text-white transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <span className="font-mono text-[11px] uppercase tracking-widest text-[#2563EB]">
-          PATRICK DIGITAL ACADEMY // {AGENCY_CONFIG.locationShort}
+        <span className="font-mono text-[11px] uppercase tracking-widest text-[#2563EB] font-semibold">
+          PATRICK DIGITAL ACADEMY // {t.sectionTag}
         </span>
-        <h3 id="training-modal-title" className="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1 mb-3">
-          Nos formations pratiques en IA &amp; Community Management
+        <h3
+          id="training-modal-title"
+          className="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 mb-2 pr-10"
+        >
+          {t.title}
         </h3>
-        <p className="text-sm text-[#0A0B0F]/70 mb-6 leading-relaxed">
-          Formations concrètes orientées terrain à Yaoundé (quartier Obam, juste après Nsam Escale, 300m de la station AB Petroleum) et en ligne.
-        </p>
+        <p className="text-sm text-[#0A0B0F]/75 mb-6 leading-relaxed">{t.summary}</p>
 
-        <div className="space-y-4 mb-7">
-          {TRAINING_PROGRAMS.map((prog) => (
-            <div
-              key={prog.id}
-              className="p-5 rounded-2xl bg-[#F8FAFC] border border-black/10 space-y-2.5"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold">
-                  {prog.code} • {prog.status}
-                </span>
-                <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#2563EB]/10 text-[#2563EB]">
-                  {prog.format}
+        {/* Informations clés : Dates, Horaires, Lieu, Places */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-black/10 space-y-1">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold">
+              <Calendar className="w-3.5 h-3.5" />
+              Dates &amp; Durée
+            </p>
+            <p className="font-display font-bold text-sm text-[#0A0B0F]">{t.dates}</p>
+            <p className="text-xs text-[#0A0B0F]/70">{t.rhythm}</p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-black/10 space-y-1">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold">
+              <Clock className="w-3.5 h-3.5" />
+              Horaires &amp; Capacité
+            </p>
+            <p className="font-display font-bold text-sm text-[#0A0B0F]">{t.waves}</p>
+            <p className="text-xs text-[#0A0B0F]/70">
+              {t.capacity} • {t.format}
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-black/10 space-y-1">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold">
+              <MapPin className="w-3.5 h-3.5" />
+              Lieu de la formation
+            </p>
+            <p className="text-xs sm:text-sm text-[#0A0B0F]/85 leading-relaxed">{t.location}</p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-black/10 space-y-1">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold">
+              <Award className="w-3.5 h-3.5" />
+              Formateur &amp; Prérequis
+            </p>
+            <p className="font-display font-semibold text-xs sm:text-sm text-[#0A0B0F]">
+              {t.trainer}
+            </p>
+            <p className="text-xs text-[#0A0B0F]/70">{t.prerequisites}</p>
+          </div>
+        </div>
+
+        {/* Tarif & Modalités de paiement */}
+        <div className="rounded-2xl bg-[#0A0B0F] text-white p-5 sm:p-6 mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/15">
+            <div>
+              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#60A5FA]">
+                <CreditCard className="w-3.5 h-3.5" />
+                Tarif &amp; Échéancier de paiement
+              </p>
+              <h4 className="font-display text-xl sm:text-2xl font-bold mt-0.5">
+                {t.totalPrice}{' '}
+                <span className="text-sm font-normal text-white/75">({t.priceNote})</span>
+              </h4>
+            </div>
+            <span className="font-mono text-[11px] px-3 py-1 rounded-full bg-[#2563EB]/25 text-[#93C5FD] border border-[#2563EB]/40">
+              3 tranches après inscription
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+            {t.paymentSchedule.map((row) => (
+              <div
+                key={row.step}
+                className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10"
+              >
+                <div>
+                  <p className="font-display font-semibold text-sm text-white">{row.step}</p>
+                  <p className="text-xs text-white/65">{row.due}</p>
+                </div>
+                <span className="font-mono font-bold text-sm text-[#FACC15] shrink-0">
+                  {row.amount}
                 </span>
               </div>
-              <h4 className="font-display font-bold text-lg text-[#0A0B0F]">{prog.title}</h4>
-              <p className="text-xs font-mono text-[#0A0B0F]/65">{prog.schedule}</p>
-              <p className="text-xs sm:text-sm text-[#0A0B0F]/75 leading-relaxed">
-                {prog.description}
-              </p>
-              <ul className="space-y-1.5 pt-1">
-                {prog.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-xs text-[#0A0B0F]/80">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <p className="text-xs text-white/75 leading-relaxed">
+            <strong>Moyens de paiement :</strong> {t.paymentMethods}.
+          </p>
+        </div>
+
+        {/* Programme des 8 semaines */}
+        <div className="mb-6">
+          <h4 className="font-display font-bold text-lg text-[#0A0B0F] mb-3">
+            Programme complet — Les 8 semaines
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {t.modules.map((mod) => (
+              <div
+                key={mod.week}
+                className="p-4 rounded-2xl bg-[#F8FAFC] border border-black/10 space-y-1"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold">
+                  {mod.week}
+                </span>
+                <p className="font-display font-bold text-sm text-[#0A0B0F] leading-snug">
+                  {mod.title}
+                </p>
+                <p className="text-xs text-[#0A0B0F]/70 leading-relaxed">{mod.details}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Validation & Débouchés */}
+        <div className="p-5 rounded-2xl bg-[#2563EB]/5 border border-[#2563EB]/20 mb-6 space-y-2.5">
+          <h4 className="font-display font-bold text-base text-[#0A0B0F]">
+            Attestation, projet fil rouge &amp; stage pré-emploi
+          </h4>
+          <ul className="space-y-2">
+            {t.outcomes.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0A0B0F]/80">
+                <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="font-mono text-xs text-[#0A0B0F]/65 pt-1">
+            Contacts directs : {AGENCY_CONFIG.secondaryPhoneDisplay} | {AGENCY_CONFIG.whatsappDisplay}
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
@@ -287,7 +387,7 @@ function TrainingModal({ isOpen, onClose, onEnroll }) {
               onClose();
               onEnroll(
                 'Formations IA',
-                'Je souhaite recevoir le programme complet et m’inscrire aux formations Patrick Digital (Formation IA ou Community Management + IA du 25 janvier au 20 mars 2027).'
+                'Je souhaite m’inscrire à la formation en présentiel Community Management + IA (du 8 février au 3 avril 2027 — 80 000 FCFA payable en tranches).'
               );
             }}
             className="btn-magnetic relative overflow-hidden group rounded-full bg-[#2563EB] text-white px-6 py-3.5 font-display text-sm font-semibold inline-flex items-center gap-2"
@@ -304,7 +404,7 @@ function TrainingModal({ isOpen, onClose, onEnroll }) {
 
           <a
             href={buildWhatsappUrl(
-              'Bonjour Patrick Digital, je souhaite m’inscrire ou obtenir des informations sur la Formation IA et la formation Community Management + IA (25 janvier au 20 mars 2027).'
+              'Bonjour Patrick Digital, je souhaite m’inscrire à la formation en présentiel Community Management + IA (du 8 février au 3 avril 2027, 80 000 FCFA payable en tranches).'
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -316,8 +416,17 @@ function TrainingModal({ isOpen, onClose, onEnroll }) {
             />
             <span className="relative z-10 inline-flex items-center gap-2">
               <WhatsAppIcon className="w-4 h-4" />
-              <span>Infos sur WhatsApp</span>
+              <span>Réserver sur WhatsApp</span>
             </span>
+          </a>
+
+          <a
+            href={t.pdfUrl}
+            download="Programme_Formation_Community_Management_IA_Patrick_Digital.pdf"
+            className="rounded-full border border-black/15 px-5 py-3.5 font-display text-xs sm:text-sm font-semibold text-[#0A0B0F] hover:border-[#2563EB] hover:text-[#2563EB] inline-flex items-center gap-2 transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            <span>Télécharger le programme (PDF)</span>
           </a>
         </div>
       </div>
@@ -716,7 +825,7 @@ export default function App() {
         <section id="formations" className="scroll-mt-24 py-24 md:py-32 px-6 sm:px-10 md:px-14 bg-white">
           <div className="max-w-7xl mx-auto">
             <div className="rounded-[2.5rem] bg-[#0A0B0F] text-white overflow-hidden border border-black/15 shadow-[0_32px_90px_-30px_rgba(10,11,15,0.45)] grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-7 p-8 sm:p-12 md:p-14 flex flex-col justify-between gap-8">
+              <div className="lg:col-span-7 p-7 sm:p-11 md:p-14 flex flex-col justify-between gap-8">
                 <div>
                   <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#60A5FA] font-mono text-xs uppercase tracking-widest mb-5">
                     <GraduationCap className="w-3.5 h-3.5" />
@@ -724,43 +833,86 @@ export default function App() {
                   </span>
 
                   <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] mb-5">
-                    Formations en{' '}
+                    L&apos;intelligence artificielle est{' '}
                     <span className="font-serif italic font-semibold text-[#60A5FA]">
-                      Intelligence Artificielle
-                    </span>{' '}
-                    &amp; Community Management IA.
+                      au cœur de nos formations.
+                    </span>
                   </h2>
 
-                  <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-xl mb-8">
-                    Montez en compétence à {AGENCY_CONFIG.location} ou en ligne grâce à nos deux programmes orientés terrain.
+                  <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl mb-8">
+                    Que vous souhaitiez progresser à votre rythme de n&apos;importe où grâce à nos{' '}
+                    <strong className="text-white">formations en ligne disponibles immédiatement</strong>, ou vivre la pratique terrain en salle lors de nos{' '}
+                    <strong className="text-white">formations en présentiel</strong>, nous vous transmettons les compétences concrètes qui font la différence aujourd&apos;hui.
                   </p>
 
                   <div className="grid grid-cols-1 gap-4">
-                    {TRAINING_PROGRAMS.map((prog) => (
-                      <div
-                        key={prog.id}
-                        className="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2.5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
+                    {/* 1er bloc : Formations en ligne + bouton jaune Chariow */}
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white/5 border border-[#FACC15]/35 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#FACC15] font-semibold">
+                          {ONLINE_TRAINING_SHOP.badge}
+                        </span>
+                        <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#FACC15]/15 text-[#FDE047] border border-[#FACC15]/30">
+                          {ONLINE_TRAINING_SHOP.format}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-white">
+                        {ONLINE_TRAINING_SHOP.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                        {ONLINE_TRAINING_SHOP.description}
+                      </p>
+
+                      <div className="pt-1">
+                        <a
+                          href={AGENCY_CONFIG.chariowStoreUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-magnetic relative overflow-hidden group rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0B0F] px-6 py-3.5 font-display font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition-colors"
+                        >
+                          <ShoppingBag className="w-4 h-4 shrink-0" />
+                          <span>{ONLINE_TRAINING_SHOP.ctaLabel}</span>
+                          <ArrowUpRight className="w-4 h-4 shrink-0" />
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* 2e bloc : Formations en présentiel (À venir — CM + IA) */}
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/15 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono text-[10px] uppercase tracking-widest text-[#60A5FA] font-semibold">
-                            {prog.code} • {prog.status}
+                            {UPCOMING_ONSITE_TRAINING.sectionTag}
                           </span>
-                          <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#2563EB]/25 text-[#93C5FD]">
-                            {prog.format}
+                          <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white font-semibold">
+                            {UPCOMING_ONSITE_TRAINING.status}
                           </span>
                         </div>
-                        <h3 className="font-display font-bold text-lg text-white">
-                          {prog.title}
-                        </h3>
-                        <p className="inline-flex items-center gap-1.5 font-mono text-xs text-white/80">
-                          <Calendar className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          <span>{prog.schedule}</span>
+                        <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#2563EB]/25 text-[#93C5FD]">
+                          {UPCOMING_ONSITE_TRAINING.format}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-white">
+                        {UPCOMING_ONSITE_TRAINING.title}
+                      </h3>
+
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                        <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#93C5FD] font-semibold">
+                          <Calendar className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+                          <span>{UPCOMING_ONSITE_TRAINING.shortSchedule}</span>
                         </p>
-                        <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                          {prog.description}
+                        <p className="font-mono text-xs text-white/75">
+                          {UPCOMING_ONSITE_TRAINING.totalPrice} ({UPCOMING_ONSITE_TRAINING.priceNote})
                         </p>
                       </div>
-                    ))}
+
+                      <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                        {UPCOMING_ONSITE_TRAINING.summary}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -775,14 +927,14 @@ export default function App() {
                       className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-magnetic"
                     />
                     <span className="relative z-10 inline-flex items-center gap-2 group-hover:text-[#0A0B0F] transition-colors">
-                      <span>Découvrir nos formations</span>
+                      <span>Détails et modalités</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </button>
 
                   <a
                     href={buildWhatsappUrl(
-                      'Bonjour Patrick Digital, je souhaite connaître le programme complet de la Formation IA et de la formation Community Management + IA (25 janvier au 20 mars 2027).'
+                      'Bonjour Patrick Digital, je souhaite obtenir les informations et réserver ma place pour la formation en présentiel Community Management + IA (du 8 février au 3 avril 2027).'
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -800,16 +952,19 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full">
-                <img
-                  src={aiStudioImg}
-                  alt="Formation pratique en intelligence artificielle, Prompt Engineering, agents IA et Community Management"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0A0B0F] via-[#0A0B0F]/35 to-transparent"
-                />
+              <div className="lg:col-span-5 relative bg-[#0E1118] flex items-center justify-center p-6 sm:p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setTrainingModalOpen(true)}
+                  aria-label="Voir les détails et modalités de la formation Community Management + IA"
+                  className="group relative w-full max-w-md rounded-[1.75rem] overflow-hidden border border-white/15 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                >
+                  <img
+                    src={formationCmIaImg}
+                    alt="Affiche officielle Formation Community Management + IA Patrick Digital — 8 février au 3 avril 2027 — 80 000 FCFA"
+                    className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
               </div>
             </div>
           </div>
