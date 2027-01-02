@@ -11,6 +11,7 @@ import {
   CreditCard,
   Download,
   GraduationCap,
+  Mail,
   MapPin,
   Megaphone,
   Menu,
@@ -339,10 +340,10 @@ function TrainingModal({ isOpen, onClose, onEnroll }) {
           </p>
         </div>
 
-        {/* Programme des 8 semaines */}
+        {/* Programme des 8 modules (conforme au PDF officiel) */}
         <div className="mb-6">
           <h4 className="font-display font-bold text-lg text-[#0A0B0F] mb-3">
-            Programme complet — Les 8 semaines
+            Programme complet — Les 8 modules (8 semaines / 24 séances)
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {t.modules.map((mod) => (
@@ -1115,9 +1116,10 @@ export default function App() {
               </a>
               <a
                 href={`mailto:${AGENCY_CONFIG.email}`}
-                className="block text-sm text-white/75 hover:text-[#60A5FA]"
+                className="inline-flex items-center gap-2 text-sm text-white/80 hover:text-[#60A5FA] transition-colors"
               >
-                {AGENCY_CONFIG.email}
+                <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <span>{AGENCY_CONFIG.email}</span>
               </a>
               <div className="pt-2">
                 <SocialIconLinks darkSurface />
@@ -1125,19 +1127,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-8 sm:pr-44 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <p className="font-mono text-xs text-white/60">
-              © 2026 Patrick Digital. Tous droits réservés.
+              © 2027 Patrick Digital. Tous droits réservés.
             </p>
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#25D366]" />
-              </span>
-              <span className="font-mono text-xs text-white/85">
-                {AGENCY_CONFIG.locationShort}
-              </span>
-            </div>
           </div>
         </div>
       </footer>

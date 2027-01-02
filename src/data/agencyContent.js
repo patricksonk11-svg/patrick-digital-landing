@@ -14,10 +14,9 @@ export const AGENCY_CONFIG = {
   secondaryPhoneDisplay: '+237 697 382 459',
   chariowStoreUrl: 'https://patrickdigital.mychariow.com/',
   socials: [
-    { id: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/' },
-    { id: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/' },
-    { id: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/' },
-    { id: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/' },
+    { id: 'facebook', name: 'Facebook', href: 'https://web.facebook.com/patricksonkouemb/' },
+    { id: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/@patrickdigitalpro' },
+    { id: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/@patrickdigital8043' },
   ],
 };
 
@@ -152,7 +151,8 @@ export const UPCOMING_ONSITE_TRAINING = {
   rhythm: '3 séances / semaine (lundi, mercredi, vendredi) — 24 séances de 3 h (72 h) + soutenance',
   location: 'Locaux de Patrick Digital — Obam, juste après Nsam Escale, à 300 m de la station AB Petroleum, Yaoundé',
   trainer: 'Patrick Sonkoue — Fondateur de Patrick Digital, 6 ans d’expérience terrain',
-  prerequisites: 'Ordinateur portable ou smartphone récent + connexion Internet. Aucun diplôme ni expérience préalable requis.',
+  prerequisites:
+    'Un ordinateur portable ou un smartphone (ou les deux). Connexion Wi-Fi haut débit illimitée disponible directement au local durant toute la formation. Aucun diplôme ni expérience préalable requis.',
   totalPrice: '80 000 FCFA',
   priceNote: 'Inscription comprise — Payable en tranches',
   paymentMethods: 'Orange Money, MTN Mobile Money ou sur place dans nos locaux à Obam (Yaoundé)',
@@ -167,48 +167,56 @@ export const UPCOMING_ONSITE_TRAINING = {
   ],
   modules: [
     {
-      week: 'Semaine 1',
-      title: 'Module 1 — Fondamentaux du Community Management',
-      details: 'Rôle du CM, algorithmes Facebook / Instagram / TikTok / LinkedIn, création & optimisation pro de pages et mise en place de votre boîte à outils IA.',
+      week: 'Module 1 • 3 séances (9 h)',
+      title: 'Fondamentaux du marketing',
+      details:
+        'Marketing traditionnel (besoin, marché, cible, concurrence, positionnement, 4P, SWOT), marketing digital, métier de community manager et stratégie social media.',
     },
     {
-      week: 'Semaine 2',
-      title: 'Module 2 — Stratégie éditoriale & contenu avec l’IA',
-      details: 'Cibles et persona, piliers de contenu, prompting avancé (ChatGPT & Claude), copywriting social media et calendrier éditorial mensuel complet.',
+      week: 'Module 2 • 2 séances (6 h)',
+      title: 'Création et paramétrage des réseaux sociaux',
+      details:
+        'Facebook et Instagram (pages, comptes professionnels, liaison, rôles), TikTok, YouTube, LinkedIn, WhatsApp Business (catalogue, messages auto, étiquettes) et sécurité.',
     },
     {
-      week: 'Semaine 3',
-      title: 'Module 3 — Création visuelle pour les réseaux sociaux',
-      details: 'Bases du design (hiérarchie, couleurs, typo), prise en main de Canva, génération d’images par IA et création de visuels & carrousels professionnels.',
+      week: 'Module 3 • 1 séance (3 h)',
+      title: 'Outils du marketing digital',
+      details:
+        'Meta Business Suite (publication, programmation, messagerie, statistiques), Canva pour les visuels, CapCut pour le montage, Google Drive, Docs et Sheets.',
     },
     {
-      week: 'Semaine 4',
-      title: 'Module 4 — Vidéo courte, Reels, TikTok & vidéo IA',
-      details: 'Structure d’une vidéo qui capte l’attention en 3 secondes, scripts IA, montage dynamique sur CapCut, voix off et avatars IA.',
+      week: 'Module 4 • 2 séances (6 h)',
+      title: 'Copywriting et neuromarketing',
+      details:
+        'Psychologie d’achat (émotion, rareté, preuve sociale, autorité), accroches, structures AIDA et PAS, calendrier éditorial, gestion des commentaires — exercices rédigés sans IA.',
     },
     {
-      week: 'Semaine 5',
-      title: 'Module 5 — Animation de communauté & modération',
-      details: 'Techniques d’engagement, gestion de crise, scénarios de messages et mise en place d’automatisations simples (WhatsApp Business & réponses automatiques).',
+      week: 'Module 5 • 9 séances (27 h)',
+      title: 'Intelligence artificielle pour le community manager',
+      details:
+        'Prompting et textes (ChatGPT, Claude, Gemini), images et visuels pub, vidéos IA et mini-films, voix off (ElevenLabs), musiques (Suno), motion design avec Claude, vibe coding (page de vente sans coder) et automatisation.',
     },
     {
-      week: 'Semaine 6',
-      title: 'Module 6 — Publicité sur les réseaux sociaux (Meta Ads)',
-      details: 'Configuration Business Manager & Ads Manager, ciblage d’audiences locales, budgets adaptés au Cameroun, création de campagnes et lecture des KPIs.',
+      week: 'Module 6 • 3 séances (9 h)',
+      title: 'Publicité en ligne',
+      details:
+        'Facebook, Instagram et TikTok Ads : compte publicitaire, objectifs, audiences, budget, création des annonces, lancement, lecture des résultats, tests, optimisation et erreurs à éviter.',
     },
     {
-      week: 'Semaine 7',
-      title: 'Module 7 — Analyse, reporting & présentation client',
-      details: 'Lecture des statistiques clés, conception d’un rapport mensuel professionnel avec l’IA, tarification de vos prestations et prospection de premiers clients.',
+      week: 'Module 7 • 2 séances (6 h)',
+      title: 'Conversion et vente',
+      details:
+        'Plan de conversion du premier message à la fidélisation, accueil et qualification des prospects, scripts de vente WhatsApp, réponses aux objections, relances et calcul du coût par client.',
     },
     {
-      week: 'Semaine 8',
-      title: 'Module 8 — Projet final, rapport & soutenance',
-      details: 'Finalisation de vos 8 livrables hebdomadaires, rédaction du rapport final et soutenance orale devant jury le samedi 3 avril 2027.',
+      week: 'Module 8 • 2 séances (6 h) + Soutenance',
+      title: 'Documents marketing',
+      details:
+        'Audit digital, stratégie de communication, plan marketing, calendrier éditorial, proposition commerciale, devis, rapport mensuel client, finalisation du rapport et soutenance le 3 avril 2027.',
     },
   ],
   outcomes: [
-    'Projet pratique fil rouge : 8 livrables concrets + rapport + soutenance devant jury (validation à partir de 60/100)',
+    'Projet pratique fil rouge : entreprise fictive gérée sur 8 semaines (8 livrables, rapport final et soutenance notés sur 100 : Assiduité 15, Livrables 40, Rapport 20, Soutenance 25)',
     'Attestation de fin de formation officielle signée par Patrick Digital',
     'Stage pré-emploi d’un mois chez Patrick Digital pour les 2 meilleurs apprenants (indemnité de transport versée, possibilité d’embauche avec contrat)',
   ],
