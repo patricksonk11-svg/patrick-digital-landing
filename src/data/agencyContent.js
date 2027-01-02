@@ -222,33 +222,32 @@ export const UPCOMING_ONSITE_TRAINING = {
   ],
 };
 
-// Emplacements modifiables pour les avis clients (sans inventer de faux témoignages)
 export const TESTIMONIAL_SLOTS = [
   {
     id: 'slot-1',
-    slotLabel: 'Emplacement Modifiable #01',
+    slotLabel: 'Publicité & Visibilité',
     quote:
-      '[Insérez ici le témoignage authentique d’un entrepreneur ou dirigeant accompagné sur sa visibilité digitale et ses campagnes publicitaires.]',
-    author: '[Prénom Nom du client]',
-    role: '[Fondateur / Entrepreneur — Secteur d’activité]',
+      "« Merci vraiment Patrick Digital, le travail a été bien fait, je vois ma page en train d'évoluer. Les gens me contactent au point que je suis même hyper saturé la magie seulement ! J'ai même du mal à satisfaire tout le monde 😅 »",
+    author: 'Mme. Josephine',
+    role: 'Entrepreneure — Visibilité & Publicité Facebook',
     rating: 5,
   },
   {
     id: 'slot-2',
-    slotLabel: 'Emplacement Modifiable #02',
+    slotLabel: 'Contenus IA & Branding',
     quote:
-      '[Insérez ici le retour d’une PME sur la création de contenus avec l’IA, le Community Management ou la refonte de son identité visuelle.]',
-    author: '[Prénom Nom du client]',
-    role: '[Directeur / Responsable Marketing — PME]',
+      "« Collaborer avec Patrick Digital a totalement transformé l'image de notre entreprise agroalimentaire. Grâce à la refonte de notre identité visuelle, aux contenus créés avec l'IA et à la gestion régulière de nos réseaux sociaux, nos produits attirent chaque semaine de nouveaux clients et distributeurs. Une équipe sérieuse, créative et orientée résultats. »",
+    author: 'M. Rodrigue',
+    role: 'Directeur de PME — Secteur Agroalimentaire',
     rating: 5,
   },
   {
     id: 'slot-3',
-    slotLabel: 'Emplacement Modifiable #03',
+    slotLabel: 'Formation IA',
     quote:
-      '[Insérez ici l’avis d’un participant ou d’une entreprise ayant suivi les formations pratiques en Intelligence Artificielle et Community Management.]',
-    author: '[Prénom Nom du participant]',
-    role: '[Participant Formation IA / Entreprise]',
+      "« Quand je suis venu je ne connaissais rien à l'intelligence artificielle, avec notre formateur M. Patrick SONKOUE, j'ai appris différents outils IA comme ChatGPT, Google Flow etc. Il y a tellement de choses que je ne connaissais pas, et dont j'ai appris comme la génération des visuels, des vidéos virales pour réseaux sociaux, des spots publicitaires et j'en passe. À la fin de la formation je peux dire que je suis entièrement satisfait par la qualité de la formation et je vous la recommande fortement. »",
+    author: 'M. Loïc',
+    role: 'Participant — Formation Pratique en Intelligence Artificielle',
     rating: 5,
   },
 ];

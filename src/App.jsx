@@ -974,21 +974,16 @@ export default function App() {
         {/* 7. SECTION TÉMOIGNAGES */}
         <section id="temoignages" className="scroll-mt-24 py-24 md:py-28 px-6 sm:px-10 md:px-14 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-              <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2563EB]/10 text-[#2563EB] font-mono text-xs uppercase tracking-widest mb-4">
-                  Témoignages Clients
+            <div className="mb-14 max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2563EB]/10 text-[#2563EB] font-mono text-xs uppercase tracking-widest mb-4">
+                Témoignages Clients
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A0B0F] leading-[1.08]">
+                La confiance de ceux qui{' '}
+                <span className="font-serif italic font-semibold text-[#2563EB]">
+                  avancent avec nous.
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A0B0F] leading-[1.08]">
-                  La confiance de ceux qui{' '}
-                  <span className="font-serif italic font-semibold text-[#2563EB]">
-                    avancent avec nous.
-                  </span>
-                </h2>
-              </div>
-              <p className="font-mono text-xs text-[#0A0B0F]/60 max-w-sm">
-                EMPLACEMENTS MODIFIABLES DANS SRC/DATA/AGENCYCONTENT.JS POUR VOS AVIS CLIENTS RÉELS.
-              </p>
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
