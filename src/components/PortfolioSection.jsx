@@ -373,15 +373,6 @@ const CAMPAIGN_RESULTS = [
     image: '/campaigns/campagne-06-rentree-toles.jpg',
   },
   {
-    id: 'campagne-09-dashboard-ventes',
-    title: 'Tableau de Bord Multi-Campagnes Ventes',
-    metric: '227 + 113 + 28 + 16 conversations',
-    budget: '7,53 $ à 225,90 $',
-    description:
-      'Pilotage simultané de campagnes de ventes et d’interaction sur le gestionnaire de publicités Meta Ads.',
-    image: '/campaigns/campagne-09-dashboard-ventes.jpg',
-  },
-  {
     id: 'campagne-08-humidite-181',
     title: 'Hydromur — Campagne Anti-Humidité (Vague 3)',
     metric: '181 conversations • 0,08 $/msg',
@@ -469,8 +460,8 @@ const PREVIEW_CAMPAIGN_MOSAIC = [
   CAMPAIGN_RESULTS[1], // 549 conv
   CAMPAIGN_RESULTS[2], // 428 conv
   CAMPAIGN_RESULTS[3], // 310 conv
-  CAMPAIGN_RESULTS[6], // 177 conv
-  CAMPAIGN_RESULTS[7], // 174 conv
+  CAMPAIGN_RESULTS[5], // 177 conv
+  CAMPAIGN_RESULTS[6], // 174 conv
 ];
 
 const VISUALS_CATEGORY = 'Affiches publicitaires & Identités visuelles';
@@ -502,7 +493,7 @@ const PORTFOLIO_ITEMS = [
     category: CAMPAIGNS_CATEGORY,
     title: 'Acquisition Facebook & Instagram Ads',
     description:
-      'Consultez 14 captures réelles de nos meilleures campagnes clients : jusqu’à 549 conversations qualifiées et un coût dès 0,03 $ par prospect.',
+      'Consultez 13 captures réelles de nos meilleures campagnes clients : jusqu’à 549 conversations qualifiées et un coût dès 0,03 $ par prospect.',
     serviceKey: 'Publicité digitale',
     span: 'lg:col-span-6',
   },
